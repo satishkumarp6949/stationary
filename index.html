@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Impress Press — Business Cards & Custom Stationery</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap 5 CDN -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- AOS -->
+  <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg1: #0f1724; /* deep navy */
+      --bg2: #081028; /* near-black */
+      --accent: #ffb86b; /* warm gold */
+      --accent-2: #7ef2d4; /* mint */
+      --glass: rgba(255,255,255,0.06);
+      --glass-2: rgba(255,255,255,0.04);
+      --card-shadow: 0 10px 30px rgba(2,6,23,0.6);
+      font-family: 'Poppins', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    }
+
+    html,body{
+      height:100%;
+      background: linear-gradient(180deg,var(--bg1) 0%, var(--bg2) 60%);
+      color: #e6eef5;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+    }
+
+    /* NAV */
+    .navbar{backdrop-filter: blur(6px); background: linear-gradient(90deg, rgba(255,255,255,0.02), transparent); border-bottom:1px solid rgba(255,255,255,0.03);}
+    .navbar-brand{font-weight:800; letter-spacing:0.3px; color:var(--accent);}
+    .nav-link{color:rgba(230,238,245,0.85) !important}
+
+    /* HERO */
+    .hero{
+      min-height:80vh;
+      display:grid;
+      grid-template-columns: 1fr 460px;
+      gap: 2.5rem;
+      align-items:center;
+      padding:4rem 2rem;
+    }
+
+    .hero-left h1{font-size:clamp(2.2rem,4.5vw,3.4rem); line-height:1.02; margin-bottom:0.6rem;}
+    .hero-left p{color:rgba(230,238,245,0.8); font-size:1.02rem; margin-bottom:1.25rem}
+
+    .cta-row .btn{border-radius:12px; padding:0.7rem 1.2rem; font-weight:600}
+    .btn-primary{background:linear-gradient(90deg,var(--accent), #ff7e3a); border:0}
+    .btn-outline-light{border-radius:12px}
+
+    /* Magic mockup panel */
+    .mockup{
+      background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));
+      border-radius:18px; padding:26px; box-shadow:var(--card-shadow);
+      display:flex; flex-direction:column; gap:14px; align-items:center;
+      border: 1px solid rgba(255,255,255,0.04);
+    }
+
+    .mock-card{
+      width:380px; height:220px; border-radius:14px; background: linear-gradient(135deg, #0b1220 0%, rgba(10,18,32,0.55) 100%);
+      display:flex; align-items:center; justify-content:center; position:relative; overflow:hidden; padding:18px; box-shadow: 0 8px 26px rgba(1,7,20,0.6);
+    }
+    .mock-card .logo{position:absolute; top:18px; left:18px; font-weight:700; color:var(--accent)}
+    .mock-card .name{font-weight:700; font-size:1.15rem}
+    .mock-card .meta{position:absolute; right:18px; bottom:18px; color:rgba(230,238,245,0.65); font-size:0.85rem}
+
+    /* SERVICES */
+    .services .card{background:linear-gradient(180deg,var(--glass), var(--glass-2)); border:1px solid rgba(255,255,255,0.03);}
+    .services .icon{width:64px;height:64px;border-radius:12px; display:flex;align-items:center;justify-content:center;font-size:1.4rem; background:linear-gradient(135deg,var(--accent),var(--accent-2)); color:#052028}
+
+    /* PORTFOLIO */
+    .portfolio .item{border-radius:12px; overflow:hidden; position:relative;}
+    .portfolio .item img{width:100%; height:100%; object-fit:cover; transition:transform .6s cubic-bezier(.2,.9,.2,1)}
+    .portfolio .item:hover img{transform:scale(1.06)}
+    .portfolio .overlay{position:absolute; inset:0; display:flex; align-items:flex-end; padding:18px; background:linear-gradient(180deg, transparent, rgba(2,6,23,0.6));}
+
+    /* CONTACT */
+    .contact .form-control{background:transparent; border-radius:12px; border:1px solid rgba(255,255,255,0.06); color:inherit}
+    .contact .form-control:focus{box-shadow:none; border-color:rgba(126,242,212,0.5)}
+
+   
+    footer {
+      border-top: 1px solid rgba(255,255,255,0.03);
+      padding: 2rem 1rem;
+      text-align: center;
+      color: rgba(230,238,245,0.75);
+    }
+
+    /* small screens */
+    @media (max-width: 991px){
+      .hero{grid-template-columns:1fr; padding:3rem 1.25rem}
+      .mock-card{width:100%; height:200px}
+    }
+
+    @media (max-width:450px){
+      .hero{padding:2rem 1rem}
+      .hero-left h1{font-size:1.9rem}
+      .hero{grid-template-columns:1fr}
+      .mockup{padding:16px}
+      .mock-card{height:170px}
+
+      /* make nav compact */
+      .navbar-brand{font-size:1rem}
+      .nav-link{font-size:0.9rem}
+
+      /* services layout */
+      .services .card{padding:12px}
+
+      /* portfolio grid */
+      .portfolio .row > [class*='col-']{padding:6px}
+    }
+
+    /* micro interactions */
+    .tilt{transform-origin:center; transition: transform .35s cubic-bezier(.2,.9,.2,1)}
+    .tilt:hover{transform: translateY(-6px) rotate(-0.6deg)}
+
+    html,body{
+        overflow-x: hidden;
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="navbar navbar-expand-lg navbar-dark">
+    <div class="container">
+      <a class="navbar-brand" href="#">Impress<span style="color:var(--accent-2);">Press</span></a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navmenu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navmenu">
+        <ul class="navbar-nav ms-auto align-items-lg-center">
+          <li class="nav-item"><a class="nav-link" href="service.html">Services</a></li>
+          <li class="nav-item"><a class="nav-link" href="port.html">Portfolio</a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="hero-left" data-aos="fade-up">
+      <h1>Business Cards & Custom Stationery that actually get remembered</h1>
+      <p>We design premium cards, letterheads, envelopes & packaging that convey quality. Fast turnarounds — standout print finishes — crafted to match your brand personality.</p>
+
+      <div class="d-flex gap-3 cta-row">
+        <a href="#contact" class="btn btn-primary btn-lg">Request Quote</a>
+        <a href="#portfolio" class="btn btn-outline-light btn-lg">See Portfolio</a>
+      </div>
+
+      <div class="mt-4 d-flex gap-3 align-items-center">
+        <div class="d-flex align-items-center gap-3">
+          <div style="width:48px; height:48px; border-radius:12px; background:linear-gradient(135deg,var(--accent),var(--accent-2)); display:flex;align-items:center;justify-content:center; font-weight:700; color:#052028">BP</div>
+          <div>
+            <div style="font-weight:700">Trusted by 500+ teams</div>
+            <small style="color:rgba(230,238,245,0.7)">Fast delivery across the country • Eco-ink options</small>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-4 d-flex gap-2 align-items-center">
+        <small style="color:rgba(230,238,245,0.6)">Quick specs</small>
+        <div class="badge rounded-pill" style="background:rgba(255,255,255,0.04); color:var(--accent);">CMYK & Pantone</div>
+        <div class="badge rounded-pill" style="background:rgba(255,255,255,0.04);">Luxury papers</div>
+      </div>
+    </div>
+
+    <aside class="mockup tilt" data-aos="zoom-in">
+      <div class="mock-card">
+        <div class="logo">ImpressPress</div>
+        <div class="text-center">
+          <div class="name">Satish Kumar P</div>
+          <div style="font-size:0.9rem; color:rgba(230,238,245,0.75)">Creative Director</div>
+        </div>
+        <div class="meta">+91 98765 43210</div>
+      </div>
+
+      <div class="d-flex w-100 justify-content-between">
+        <div class="small-card p-2" style="width:46%; background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); border-radius:12px; border:1px solid rgba(255,255,255,0.03);">
+          <small style="color:rgba(230,238,245,0.7)">Finish</small>
+          <div style="font-weight:700">Soft-touch matte</div>
+        </div>
+        <div class="small-card p-2" style="width:46%; background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); border-radius:12px; border:1px solid rgba(255,255,255,0.03);">
+          <small style="color:rgba(230,238,245,0.7)">Turnaround</small>
+          <div style="font-weight:700">48–72 hrs</div>
+        </div>
+      </div>
+    </aside>
+  </header>
+
+  <!-- SERVICES -->
+  <section id="services" class="services py-5">
+    <div class="container">
+      <div class="row align-items-center mb-4">
+        <div class="col-md-6" data-aos="fade-right">
+          <h2>What we make</h2>
+          <p class="lead" style="color:rgba(230,238,245,0.8)">From luxury business cards to full stationery suites — design + print handled end-to-end.</p>
+        </div>
+        <div class="col-md-6" data-aos="fade-left">
+          <p style="color:rgba(230,238,245,0.7)">Special finishes (spot UV, foil, embossed), eco-friendly stocks, custom die-cutting, and packaging that elevates unboxing. We consult on brand consistency and deliver print-ready files with proofs.</p>
+        </div>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-md-4" data-aos="flip-left">
+          <div class="card p-4 tilt h-100">
+            <div class="d-flex mb-3 align-items-center gap-3">
+              <div class="icon">BC</div>
+              <div>
+                <h5 class="mb-0">Business Cards</h5>
+                <small style="color:rgba(230,238,245,0.7)">Classic, luxe, die-cut</small>
+              </div>
+            </div>
+            <p style="color:rgba(230,238,245,0.75)">Silk, cotton, recycled, core-board — finishes including foil, raised spot UV and edge painting.</p>
+          </div>
+        </div>
+
+        <div class="col-md-4" data-aos="flip-left" data-aos-delay="80">
+          <div class="card p-4 tilt h-100">
+            <div class="d-flex mb-3 align-items-center gap-3">
+              <div class="icon">ST</div>
+              <div>
+                <h5 class="mb-0">Stationery Suites</h5>
+                <small style="color:rgba(230,238,245,0.7)">Letterheads, envelopes, pens</small>
+              </div>
+            </div>
+            <p style="color:rgba(230,238,245,0.75)">Consistent, printable assets for every touchpoint — digital files and printed sets available.</p>
+          </div>
+        </div>
+
+        <div class="col-md-4" data-aos="flip-left" data-aos-delay="160">
+          <div class="card p-4 tilt h-100">
+            <div class="d-flex mb-3 align-items-center gap-3">
+              <div class="icon">PK</div>
+              <div>
+                <h5 class="mb-0">Packaging & Labels</h5>
+                <small style="color:rgba(230,238,245,0.7)">Boxes, sleeves, stickers</small>
+              </div>
+            </div>
+            <p style="color:rgba(230,238,245,0.75)">High-impact packaging for product launches or internal collateral — kraft, rigid, and custom shapes.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PORTFOLIO -->
+  <section id="portfolio" class="portfolio py-5">
+    <div class="container">
+      <div class="row mb-4">
+        <div class="col-md-8" data-aos="fade-up"><h2>Selected Work</h2><p style="color:rgba(230,238,245,0.75)">A small selection of projects — hover to preview.</p></div>
+      </div>
+
+      <div class="row g-3">
+        <div class="col-sm-6 col-lg-4" data-aos="zoom-in">
+          <div class="item">
+            <img src="images/card.jpg" alt="card"/>
+            <div class="overlay"><div><strong>Luxury Card — Foil</strong></div></div>
+          </div>
+        </div>
+
+        <div class="col-sm-6 col-lg-4" data-aos="zoom-in" data-aos-delay="80">
+          <div class="item">
+            <img src="images/castro.jpg" alt="card2"/>
+            <div class="overlay"><div><strong>Spot-UV & Edge Paint</strong></div></div>
+          </div>
+        </div>
+
+        <div class="col-sm-6 col-lg-4" data-aos="zoom-in" data-aos-delay="160">
+          <div class="item">
+            <img src="images/kerry_brand_suite_mockup.jpg" alt="stationery"/>
+            <div class="overlay"><div><strong>Brand Suite</strong></div></div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="text-center mt-4">
+        <a href="#contact" class="btn btn-outline-light">Request a custom sample</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="py-5" style="border-top:1px solid rgba(255,255,255,0.02)">
+    <div class="container">
+      <div class="row align-items-center">
+        <div class="col-md-6" data-aos="fade-right">
+          <h3>We blend craft with production</h3>
+          <p style="color:rgba(239, 243, 246, 0.75)">Our in-house designers and print partners have worked with startups, agencies and enterprises to create tactile brand experiences. We help choose paper weight, finishes and the right print technique to match your budget and timeline.</p>
+          <ul style="color:rgba(239, 243, 246, 0.75)">
+            <li>Free design proof with every order</li>
+            <li>Eco-friendly paper options</li>
+            <li>Fast digital proofs & express shipping</li>
+          </ul>
+        </div>
+        <div class="col-md-6" data-aos="fade-left">
+          <div class="card p-4 tilt">
+            <h5>How it works</h5>
+            <ol style="color:rgba(1, 11, 19, 0.75)">
+              <li>Tell us specs & upload assets</li>
+              <li>Approve design proof</li>
+              <li>We print & deliver</li>
+            </ol>
+            <small style="color:rgba(1, 11, 19, 0.75)">Need a rush order? Ask about 24–48 hour options for select products.</small>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="contact py-5">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-6" data-aos="fade-right">
+          <h2>Get a quote</h2>
+          <p style="color:rgba(239, 243, 246, 0.75)">Tell us what you need and we’ll send a tailored quote within one business day.</p>
+
+          <form class="mt-3">
+            <div class="mb-3"><input class="form-control" placeholder="Your name" required></div>
+            <div class="mb-3"><input class="form-control" placeholder="Email" type="email" required></div>
+            <div class="mb-3"><input class="form-control" placeholder="Company (optional)"></div>
+            <div class="mb-3"><select class="form-control form-select"><option>Product: Business Cards</option><option>Stationery Suite</option><option>Packaging</option></select></div>
+            <div class="mb-3"><textarea class="form-control" rows="4" placeholder="Brief details (materials, quantity, finish)"></textarea></div>
+            <div class="d-flex gap-2">
+              <button class="btn btn-primary">Send request</button>
+              <button class="btn btn-outline-light" type="reset">Reset</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="col-lg-6" data-aos="fade-left">
+          <div class="card p-4">
+            <h5>Contact</h5>
+            <p style="color:rgba(1, 11, 19, 0.75)">Phone: +91 98765 43210<br>Email: hello@impresspress.com<br>Location: Mumbai, India</p>
+            <div style="height:180px; border-radius:10px; overflow:hidden; background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); display:flex; align-items:center; justify-content:center;">Map placeholder</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+ <footer>
+    <div>&copy; 2025 <strong>ImpressPress</strong> — Crafted stationery & premium print</div>
+    <div class="mt-2">
+      <a href="#" class="nav-link d-inline p-0">Privacy Policy</a> • 
+      <a href="#" class="nav-link d-inline p-0">Terms</a>
+    </div>
+  </footer>
+
+  <!-- SCRIPTS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+  <script>
+    AOS.init({duration:800, once:true});
+
+    // Tiny UX: smooth scroll for anchors
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click', e=>{
+        const href = a.getAttribute('href');
+        if(href.length>1){
+          e.preventDefault();
+          document.querySelector(href).scrollIntoView({behavior:'smooth', block:'start'});
+        }
+      })
+    })
+
+    // Mock micro-interaction for form: show an alert instead of sending
+    const form = document.querySelector('form');
+    if(form){
+      form.addEventListener('submit', function(e){
+        e.preventDefault();
+        const btn = form.querySelector('button[type="submit"]') || form.querySelector('.btn-primary');
+        btn.innerText = 'Sending...'; btn.disabled = true;
+        setTimeout(()=>{ btn.innerText = 'Request sent!'; btn.classList.remove('btn-primary'); btn.classList.add('btn-success'); }, 900);
+      })
+    }
+  </script>
+</body>
+</html>
